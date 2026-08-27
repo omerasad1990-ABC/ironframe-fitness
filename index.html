@@ -1,0 +1,1173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>IRONFRAME — Build Your Split</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg: #121212;
+    --surface: #1B1B1D;
+    --surface-2: #232325;
+    --line: #2E2E31;
+    --gold: #F2B807;
+    --gold-dim: #7A5F0A;
+    --red: #D93A2B;
+    --text: #F5F3EF;
+    --muted: #8A8A8E;
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  html{scroll-behavior:smooth;}
+  body{
+    background:var(--bg);
+    color:var(--text);
+    font-family:'Inter', sans-serif;
+    line-height:1.5;
+    overflow-x:hidden;
+  }
+  h1,h2,h3, .display{
+    font-family:'Oswald', sans-serif;
+    text-transform:uppercase;
+    letter-spacing:0.02em;
+  }
+  .mono{ font-family:'JetBrains Mono', monospace; }
+  a{color:inherit;}
+  .wrap{ max-width:1180px; margin:0 auto; padding:0 28px; }
+
+  /* NAV */
+  nav{
+    position:sticky; top:0; z-index:50;
+    background:rgba(18,18,18,0.88);
+    backdrop-filter:blur(10px);
+    border-bottom:1px solid var(--line);
+  }
+  .nav-inner{
+    max-width:1180px; margin:0 auto; padding:18px 28px;
+    display:flex; align-items:center; justify-content:space-between;
+  }
+  .logo{
+    font-family:'Oswald', sans-serif;
+    font-weight:700; font-size:22px; letter-spacing:0.04em;
+  }
+  .logo span{ color:var(--gold); }
+  .nav-links{ display:flex; gap:32px; list-style:none; }
+  .nav-links a{
+    font-size:14px; font-weight:500; text-decoration:none; color:var(--muted);
+    text-transform:uppercase; letter-spacing:0.05em;
+    transition:color .2s;
+  }
+  .nav-links a:hover{ color:var(--gold); }
+  .nav-cta{
+    background:var(--gold); color:#151414; font-weight:700; font-size:13px;
+    padding:10px 20px; border-radius:2px; text-decoration:none;
+    text-transform:uppercase; letter-spacing:0.05em;
+  }
+
+  /* HERO */
+  .hero{
+    padding:110px 0 80px;
+    border-bottom:1px solid var(--line);
+    position:relative;
+  }
+  .hero-eyebrow{
+    color:var(--gold); font-family:'JetBrains Mono',monospace; font-size:13px;
+    letter-spacing:0.15em; text-transform:uppercase; margin-bottom:18px;
+    display:flex; align-items:center; gap:10px;
+  }
+  .hero-eyebrow::before{
+    content:''; width:24px; height:2px; background:var(--gold); display:inline-block;
+  }
+  .hero h1{
+    font-size:clamp(42px, 7vw, 88px);
+    line-height:0.98;
+    font-weight:700;
+    max-width:820px;
+  }
+  .hero h1 em{
+    font-style:normal; color:var(--gold);
+  }
+  .hero p{
+    margin-top:26px; max-width:520px; color:var(--muted); font-size:17px;
+  }
+  .hero-actions{ margin-top:36px; display:flex; gap:16px; flex-wrap:wrap; }
+  .btn-primary{
+    background:var(--gold); color:#151414; font-weight:700; padding:15px 30px;
+    border:none; border-radius:2px; cursor:pointer; font-size:14px;
+    text-transform:uppercase; letter-spacing:0.05em;
+    font-family:'Inter',sans-serif;
+  }
+  .btn-ghost{
+    background:transparent; color:var(--text); font-weight:600; padding:15px 30px;
+    border:1px solid var(--line); border-radius:2px; cursor:pointer; font-size:14px;
+    text-transform:uppercase; letter-spacing:0.05em;
+    font-family:'Inter',sans-serif;
+  }
+  .btn-ghost:hover{ border-color:var(--gold); color:var(--gold); }
+
+  .stat-row{
+    margin-top:64px; display:grid; grid-template-columns:repeat(4,1fr); gap:1px;
+    background:var(--line); border:1px solid var(--line);
+  }
+  .stat{ background:var(--bg); padding:22px 20px; }
+  .stat .num{ font-family:'JetBrains Mono',monospace; font-size:28px; color:var(--gold); font-weight:700;}
+  .stat .lbl{ color:var(--muted); font-size:12px; text-transform:uppercase; letter-spacing:0.08em; margin-top:6px;}
+
+  /* SECTION HEADER */
+  section{ padding:90px 0; border-bottom:1px solid var(--line); }
+  .sec-head{ display:flex; justify-content:space-between; align-items:flex-end; margin-bottom:48px; flex-wrap:wrap; gap:16px;}
+  .sec-tag{ color:var(--gold); font-family:'JetBrains Mono',monospace; font-size:13px; letter-spacing:0.1em; text-transform:uppercase; margin-bottom:10px;}
+  .sec-head h2{ font-size:clamp(30px,4vw,46px); font-weight:600; }
+  .sec-head p{ color:var(--muted); max-width:420px; font-size:15px; }
+
+  /* SPLIT BUILDER — signature element */
+  .split-tabs{ display:flex; gap:10px; margin-bottom:36px; flex-wrap:wrap; }
+  .split-tab{
+    background:var(--surface); border:1px solid var(--line); color:var(--muted);
+    padding:14px 22px; border-radius:2px; cursor:pointer; font-family:'Oswald',sans-serif;
+    text-transform:uppercase; letter-spacing:0.04em; font-size:14px; font-weight:500;
+    transition:all .2s;
+  }
+  .split-tab.active{ background:var(--gold); color:#151414; border-color:var(--gold); font-weight:700; }
+  .split-tab:hover:not(.active){ border-color:var(--gold-dim); color:var(--text); }
+
+  .split-meta{ color:var(--muted); font-size:14px; margin-bottom:28px; max-width:600px; }
+  .split-meta strong{ color:var(--text); }
+
+  .day-grid{
+    display:grid; grid-template-columns:repeat(auto-fit, minmax(150px,1fr)); gap:2px;
+    background:var(--line); border:1px solid var(--line);
+  }
+  .day-card{
+    background:var(--surface); padding:22px 18px; min-height:190px;
+    display:flex; flex-direction:column; cursor:pointer; position:relative;
+    transition:background .2s;
+  }
+  .day-card:hover{ background:var(--surface-2); }
+  .day-card.rest{ opacity:0.55; }
+  .day-num{ font-family:'JetBrains Mono',monospace; color:var(--gold); font-size:12px; letter-spacing:0.1em; }
+  .day-name{ font-family:'Oswald',sans-serif; font-size:19px; font-weight:600; margin-top:8px; text-transform:uppercase;}
+  .day-focus{ color:var(--muted); font-size:12.5px; margin-top:10px; line-height:1.5; flex-grow:1;}
+  .day-view{ margin-top:14px; font-size:11px; color:var(--gold); text-transform:uppercase; letter-spacing:0.08em; font-weight:600;}
+
+  /* Day detail panel */
+  .day-detail{
+    margin-top:32px; background:var(--surface); border:1px solid var(--line); padding:32px;
+    display:none;
+  }
+  .day-detail.open{ display:block; }
+  .day-detail-head{ display:flex; justify-content:space-between; align-items:center; margin-bottom:22px; flex-wrap:wrap; gap:10px;}
+  .day-detail-head h3{ font-size:26px; }
+  .close-day{ background:none; border:1px solid var(--line); color:var(--muted); padding:8px 16px; cursor:pointer; font-size:12px; text-transform:uppercase; border-radius:2px;}
+  .close-day:hover{ color:var(--red); border-color:var(--red); }
+  .ex-list{ display:grid; grid-template-columns:1fr; gap:1px; background:var(--line); border:1px solid var(--line);}
+  .ex-row{ background:var(--surface); padding:16px 20px; display:grid; grid-template-columns:2fr 1fr 1fr auto; gap:10px; align-items:center; }
+  .ex-row.header{ background:var(--surface-2); font-size:11px; text-transform:uppercase; letter-spacing:0.08em; color:var(--muted); font-weight:600;}
+  .ex-name{ font-weight:500; font-size:14.5px;}
+  .ex-target{ color:var(--muted); font-size:13px;}
+  .ex-sets{ font-family:'JetBrains Mono',monospace; color:var(--gold); font-size:13.5px;}
+  .watch-link{
+    color:var(--gold); font-size:12px; background:none; font-weight:600;
+    text-transform:uppercase; letter-spacing:0.04em; white-space:nowrap;
+    border:1px solid var(--gold-dim); padding:7px 12px; border-radius:2px;
+    transition:all .2s; cursor:pointer; font-family:'Inter',sans-serif;
+  }
+  .watch-link:hover{ background:var(--gold); color:#151414; }
+  .lib-card .watch-link{ display:inline-block; margin-top:12px; }
+
+  /* DEMO MODAL */
+  .demo-overlay{
+    position:fixed; inset:0; background:rgba(10,10,10,0.88); backdrop-filter:blur(4px);
+    display:none; align-items:center; justify-content:center; z-index:200; padding:20px;
+  }
+  .demo-overlay.open{ display:flex; }
+  .demo-modal{
+    background:var(--surface); border:1px solid var(--line); max-width:420px; width:100%;
+    padding:0; position:relative;
+  }
+  .demo-close{
+    position:absolute; top:14px; right:14px; background:none; border:none; color:var(--muted);
+    font-size:22px; cursor:pointer; line-height:1; z-index:2;
+  }
+  .demo-close:hover{ color:var(--red); }
+  .demo-stage{
+    background:var(--surface-2); height:220px; display:flex; align-items:center; justify-content:center;
+    border-bottom:1px solid var(--line);
+  }
+  .demo-info{ padding:24px 26px; }
+  .demo-info .grp{ font-family:'JetBrains Mono',monospace; font-size:11px; color:var(--gold); text-transform:uppercase; letter-spacing:0.08em;}
+  .demo-info h4{ font-family:'Oswald',sans-serif; font-size:20px; margin-top:6px; text-transform:none; font-weight:600;}
+  .demo-info p{ color:var(--muted); font-size:13px; margin-top:10px; line-height:1.6;}
+  .demo-tag{ display:inline-block; margin-top:14px; color:var(--muted); font-size:11px; text-transform:uppercase; letter-spacing:0.06em;}
+
+  /* stick figure base */
+  .fig{ width:150px; height:190px; }
+  .fig .body-part{ fill:url(#bodyGrad); stroke:#7A5F0A; stroke-width:1; }
+  .fig .head{ fill:url(#bodyGrad); stroke:#7A5F0A; stroke-width:1; }
+  .demo-stage{ position:relative; overflow:hidden; }
+  .demo-stage::before{
+    content:''; position:absolute; width:180px; height:180px; border-radius:50%;
+    background:radial-gradient(circle, rgba(242,184,7,0.10) 0%, transparent 70%);
+  }
+
+  /* EXERCISE LIBRARY */
+  .lib-controls{ display:flex; gap:12px; margin-bottom:32px; flex-wrap:wrap; }
+  .lib-search{
+    flex:1; min-width:200px; background:var(--surface); border:1px solid var(--line); color:var(--text);
+    padding:13px 16px; font-size:14px; border-radius:2px; font-family:'Inter',sans-serif;
+  }
+  .lib-search:focus{ outline:none; border-color:var(--gold); }
+  .filter-chip{
+    background:var(--surface); border:1px solid var(--line); color:var(--muted);
+    padding:12px 18px; border-radius:2px; cursor:pointer; font-size:13px; text-transform:uppercase; letter-spacing:0.04em;
+  }
+  .filter-chip.active{ background:var(--gold); color:#151414; border-color:var(--gold); font-weight:600;}
+
+  .lib-grid{ display:grid; grid-template-columns:repeat(auto-fill, minmax(230px,1fr)); gap:1px; background:var(--line); border:1px solid var(--line);}
+  .lib-card{ background:var(--surface); padding:22px 20px; }
+  .lib-card .grp{ font-family:'JetBrains Mono',monospace; font-size:11px; color:var(--gold); text-transform:uppercase; letter-spacing:0.08em;}
+  .lib-card h4{ font-family:'Oswald',sans-serif; font-size:17px; margin-top:8px; text-transform:none; font-weight:600;}
+  .lib-card p{ color:var(--muted); font-size:12.5px; margin-top:8px; line-height:1.5;}
+  .no-results{ color:var(--muted); padding:40px; text-align:center; grid-column:1/-1; background:var(--surface);}
+
+  /* CALCULATOR */
+  .calc-wrap{ display:grid; grid-template-columns:1fr 1fr; gap:2px; background:var(--line); border:1px solid var(--line);}
+  @media (max-width:820px){ .calc-wrap{ grid-template-columns:1fr; } }
+  .calc-form, .calc-result{ background:var(--surface); padding:36px; }
+  .field{ margin-bottom:20px; }
+  .field label{ display:block; font-size:12px; text-transform:uppercase; letter-spacing:0.08em; color:var(--muted); margin-bottom:8px;}
+  .field input, .field select{
+    width:100%; background:var(--surface-2); border:1px solid var(--line); color:var(--text);
+    padding:12px 14px; font-size:14px; border-radius:2px; font-family:'Inter',sans-serif;
+  }
+  .field input:focus, .field select:focus{ outline:none; border-color:var(--gold); }
+  .field-row{ display:grid; grid-template-columns:1fr 1fr; gap:14px; }
+  .goal-toggle{ display:grid; grid-template-columns:repeat(3,1fr); gap:8px; }
+  .goal-btn{
+    background:var(--surface-2); border:1px solid var(--line); color:var(--muted);
+    padding:12px 8px; text-align:center; cursor:pointer; border-radius:2px; font-size:12.5px;
+    text-transform:uppercase; letter-spacing:0.03em; font-weight:600;
+  }
+  .goal-btn.active{ background:var(--gold); color:#151414; border-color:var(--gold);}
+  .goal-why{
+    margin-top:14px; background:var(--surface-2); border-left:3px solid var(--gold);
+    padding:14px 16px; font-size:12.5px; color:var(--muted); line-height:1.6; border-radius:0 2px 2px 0;
+  }
+  .goal-why strong{ color:var(--text); }
+  .calc-btn{
+    width:100%; margin-top:6px; background:var(--red); color:#fff; font-weight:700; padding:15px;
+    border:none; border-radius:2px; cursor:pointer; font-size:14px; text-transform:uppercase; letter-spacing:0.05em;
+  }
+  .result-empty{ color:var(--muted); display:flex; align-items:center; justify-content:center; height:100%; text-align:center; font-size:14px; min-height:280px;}
+  .result-big{ text-align:center; }
+  .result-big .kcal{ font-family:'JetBrains Mono',monospace; font-size:56px; color:var(--gold); font-weight:700; line-height:1;}
+  .result-big .kcal-lbl{ color:var(--muted); text-transform:uppercase; font-size:12px; letter-spacing:0.1em; margin-top:8px;}
+  .macro-grid{ display:grid; grid-template-columns:repeat(3,1fr); gap:1px; background:var(--line); margin-top:30px; border:1px solid var(--line);}
+  .macro-cell{ background:var(--surface-2); padding:18px 10px; text-align:center; }
+  .macro-cell .g{ font-family:'JetBrains Mono',monospace; font-size:20px; color:var(--text); font-weight:700;}
+  .macro-cell .l{ color:var(--muted); font-size:11px; text-transform:uppercase; letter-spacing:0.06em; margin-top:4px;}
+  .result-note{ margin-top:24px; color:var(--muted); font-size:12.5px; text-align:center; line-height:1.6;}
+
+  /* MEAL PLANS */
+  .meal-tabs{ display:flex; gap:10px; margin-bottom:32px; flex-wrap:wrap; }
+  .meal-tab{
+    background:var(--surface); border:1px solid var(--line); color:var(--muted);
+    padding:14px 22px; border-radius:2px; cursor:pointer; font-family:'Oswald',sans-serif;
+    text-transform:uppercase; letter-spacing:0.04em; font-size:14px; font-weight:500;
+  }
+  .meal-tab.active{ background:var(--red); color:#fff; border-color:var(--red); font-weight:700; }
+  .meal-summary{ color:var(--muted); font-size:14px; margin-bottom:28px; max-width:620px; }
+  .meal-summary strong{ color:var(--text); }
+  .meal-grid{ display:grid; grid-template-columns:repeat(auto-fit, minmax(260px,1fr)); gap:1px; background:var(--line); border:1px solid var(--line);}
+  .meal-card{ background:var(--surface); padding:24px 22px; }
+  .meal-slot{ font-family:'JetBrains Mono',monospace; font-size:11px; color:var(--red); text-transform:uppercase; letter-spacing:0.1em;}
+  .meal-name{ font-family:'Oswald',sans-serif; font-size:18px; font-weight:600; margin-top:8px; text-transform:none;}
+  .meal-desc{ color:var(--muted); font-size:12.5px; margin-top:8px; line-height:1.6;}
+  .meal-kcal{ margin-top:14px; font-family:'JetBrains Mono',monospace; color:var(--gold); font-size:13px; font-weight:700;}
+
+  /* AI COACH */
+  .coach-box{ background:var(--surface); border:1px solid var(--line); max-width:700px; }
+  .coach-messages{ height:340px; overflow-y:auto; padding:26px; display:flex; flex-direction:column; gap:14px; }
+  .coach-msg{ max-width:80%; padding:12px 16px; border-radius:3px; font-size:14px; line-height:1.55; }
+  .coach-msg.bot{ background:var(--surface-2); color:var(--text); align-self:flex-start; border-left:2px solid var(--gold); }
+  .coach-msg.user{ background:var(--gold); color:#151414; align-self:flex-end; font-weight:500; }
+  .coach-input-row{ display:flex; gap:10px; padding:18px 22px; border-top:1px solid var(--line); }
+  .coach-input{
+    flex:1; background:var(--surface-2); border:1px solid var(--line); color:var(--text);
+    padding:12px 14px; font-size:14px; border-radius:2px; font-family:'Inter',sans-serif;
+  }
+  .coach-input:focus{ outline:none; border-color:var(--gold); }
+  .coach-send{ width:auto; margin-top:0; padding:12px 22px; }
+  .coach-suggestions{ display:flex; gap:8px; flex-wrap:wrap; padding:0 22px 20px; }
+  .sugg-chip{
+    background:var(--surface-2); border:1px solid var(--line); color:var(--muted); font-size:12px;
+    padding:8px 14px; border-radius:14px; cursor:pointer;
+  }
+  .sugg-chip:hover{ border-color:var(--gold); color:var(--gold); }
+
+  /* PLAN / SIGNUP */
+  .plans{ display:grid; grid-template-columns:repeat(3,1fr); gap:2px; background:var(--line); border:1px solid var(--line);}
+  @media (max-width:900px){ .plans{ grid-template-columns:1fr; } }
+  .plan-card{ background:var(--surface); padding:36px 30px; display:flex; flex-direction:column;}
+  .plan-card.featured{ background:var(--surface-2); border-top:3px solid var(--gold); }
+  .plan-name{ font-family:'Oswald',sans-serif; font-size:15px; letter-spacing:0.08em; color:var(--gold); text-transform:uppercase;}
+  .plan-price{ font-family:'JetBrains Mono',monospace; font-size:38px; font-weight:700; margin-top:14px;}
+  .plan-price span{ font-size:14px; color:var(--muted); font-weight:400;}
+  .plan-feats{ list-style:none; margin-top:24px; flex-grow:1; }
+  .plan-feats li{ color:var(--muted); font-size:13.5px; padding:9px 0; border-top:1px solid var(--line);}
+  .plan-feats li:first-child{ border-top:none;}
+  .plan-btn{ margin-top:26px; width:100%; }
+
+  footer{ padding:50px 0; text-align:center; color:var(--muted); font-size:13px; }
+  footer .logo{ justify-content:center; display:flex; margin-bottom:10px;}
+
+  ::selection{ background:var(--gold); color:#151414; }
+
+  /* Movement pattern animations — applied to specific limb groups with correct pivot points */
+  @keyframes armsPress{
+    0%,100%{ transform: translateY(0) rotate(0deg); }
+    50%{ transform: translateY(-26px) rotate(-8deg); }
+  }
+  @keyframes armsPull{
+    0%,100%{ transform: translateX(0); }
+    50%{ transform: translateX(14px) translateY(4px); }
+  }
+  @keyframes legsSquat{
+    0%,100%{ transform: translateY(0); }
+    50%{ transform: translateY(22px); }
+  }
+  @keyframes torsoHinge{
+    0%,100%{ transform: rotate(0deg); transform-origin: 75px 118px; }
+    50%{ transform: rotate(32deg); transform-origin: 75px 118px; }
+  }
+  @keyframes forearmCurl{
+    0%,100%{ transform: rotate(0deg); }
+    50%{ transform: rotate(-85deg); }
+  }
+  @keyframes armRaise{
+    0%,100%{ transform: rotate(0deg); }
+    50%{ transform: rotate(-70deg); }
+  }
+  @keyframes heelRaise{
+    0%,100%{ transform: translateY(0); }
+    50%{ transform: translateY(-8px); }
+  }
+  .anim-press .rig-arms{ animation: armsPress 1.4s ease-in-out infinite; transform-origin: 75px 68px; }
+  .anim-pull .rig-arms{ animation: armsPull 1.4s ease-in-out infinite; }
+  .anim-squat .rig-legs{ animation: legsSquat 1.6s ease-in-out infinite; }
+  .anim-squat .rig-torso{ animation: legsSquat 1.6s ease-in-out infinite; }
+  .anim-hinge .rig-torso{ animation: torsoHinge 1.6s ease-in-out infinite; }
+  .anim-curl .rig-forearms{ animation: forearmCurl 1.2s ease-in-out infinite; transform-origin: 42px 100px; }
+  .anim-raise .rig-arms{ animation: armRaise 1.4s ease-in-out infinite; transform-origin: 75px 68px; }
+  .anim-calf .rig-full{ animation: heelRaise 1s ease-in-out infinite; }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-inner">
+    <div class="logo">IRON<span>FRAME</span></div>
+    <ul class="nav-links">
+      <li><a href="#builder">Split Builder</a></li>
+      <li><a href="#library">Exercises</a></li>
+      <li><a href="#calculator">Calculator</a></li>
+      <li><a href="#coach">AI Coach</a></li>
+      <li><a href="#meals">Meals</a></li>
+      <li><a href="#plans">Plans</a></li>
+    </ul>
+    <a href="#calculator" class="nav-cta">Get Started</a>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="hero-eyebrow">Training software, built for lifters</div>
+    <h1>Pick a split.<br>Track the <em>numbers</em>.<br>Show up tomorrow.</h1>
+    <p>IronFrame turns three proven training templates and a real calorie calculator into one plan you actually follow — no spreadsheets, no guessing.</p>
+    <div class="hero-actions">
+      <button class="btn-primary" onclick="document.getElementById('builder').scrollIntoView({behavior:'smooth'})">Build My Split</button>
+      <button class="btn-ghost" onclick="document.getElementById('calculator').scrollIntoView({behavior:'smooth'})">Calculate Calories</button>
+    </div>
+    <div class="stat-row">
+      <div class="stat"><div class="num">3</div><div class="lbl">Training Splits</div></div>
+      <div class="stat"><div class="num">24+</div><div class="lbl">Exercises Logged</div></div>
+      <div class="stat"><div class="num">100%</div><div class="lbl">Free Calculator</div></div>
+      <div class="stat"><div class="num">1</div><div class="lbl">Plan, Your Goal</div></div>
+    </div>
+  </div>
+</header>
+
+<!-- SPLIT BUILDER -->
+<section id="builder">
+  <div class="wrap">
+    <div class="sec-head">
+      <div>
+        <div class="sec-tag">01 — Split Builder</div>
+        <h2>Choose your weekly split</h2>
+      </div>
+      <p>Tap a day to see exact exercises, sets, and reps for that session.</p>
+    </div>
+
+    <div class="split-tabs" id="splitTabs"></div>
+    <div class="split-meta" id="splitMeta"></div>
+    <div class="day-grid" id="dayGrid"></div>
+    <div class="day-detail" id="dayDetail">
+      <div class="day-detail-head">
+        <h3 id="detailTitle"></h3>
+        <button class="close-day" onclick="closeDay()">Close</button>
+      </div>
+      <div class="ex-list" id="detailList"></div>
+    </div>
+  </div>
+</section>
+
+<!-- EXERCISE LIBRARY -->
+<section id="library">
+  <div class="wrap">
+    <div class="sec-head">
+      <div>
+        <div class="sec-tag">02 — Exercise Library</div>
+        <h2>Every movement, sorted by muscle</h2>
+      </div>
+      <p>Search or filter to find the right exercise for the day you're training.</p>
+    </div>
+    <div class="lib-controls">
+      <input class="lib-search" id="libSearch" placeholder="Search exercises… e.g. 'squat'" oninput="renderLibrary()">
+    </div>
+    <div class="lib-controls" id="libFilters"></div>
+    <div class="lib-grid" id="libGrid"></div>
+  </div>
+</section>
+
+<!-- CALCULATOR -->
+<section id="calculator">
+  <div class="wrap">
+    <div class="sec-head">
+      <div>
+        <div class="sec-tag">03 — Calorie Calculator</div>
+        <h2>Set your goal, get your numbers</h2>
+      </div>
+      <p>Based on the Mifflin-St Jeor formula. Enter your stats and pick a goal.</p>
+    </div>
+    <div class="calc-wrap">
+      <div class="calc-form">
+        <div class="field-row">
+          <div class="field">
+            <label>Sex</label>
+            <select id="sex">
+              <option value="male">Male</option>
+              <option value="female">Female</option>
+            </select>
+          </div>
+          <div class="field">
+            <label>Age</label>
+            <input type="number" id="age" placeholder="21" min="14" max="80">
+          </div>
+        </div>
+        <div class="field-row">
+          <div class="field">
+            <label>Weight (kg)</label>
+            <input type="number" id="weight" placeholder="70">
+          </div>
+          <div class="field">
+            <label>Height (cm)</label>
+            <input type="number" id="height" placeholder="175">
+          </div>
+        </div>
+        <div class="field">
+          <label>Activity Level</label>
+          <select id="activity">
+            <option value="1.2">Sedentary (little/no exercise)</option>
+            <option value="1.375">Light (1–3 days/week)</option>
+            <option value="1.55" selected>Moderate (3–5 days/week)</option>
+            <option value="1.725">Active (6–7 days/week)</option>
+            <option value="1.9">Very Active (physical job + training)</option>
+          </select>
+        </div>
+        <div class="field">
+          <label>Your Goal</label>
+          <div class="goal-toggle" id="goalToggle">
+            <div class="goal-btn active" data-goal="lose">Lose Weight</div>
+            <div class="goal-btn" data-goal="maintain">Maintain</div>
+            <div class="goal-btn" data-goal="gain">Gain Weight</div>
+          </div>
+          <div class="goal-why" id="goalWhy"></div>
+        </div>
+        <button class="calc-btn" onclick="calculate()">Calculate My Plan</button>
+      </div>
+      <div class="calc-result" id="calcResult">
+        <div class="result-empty">Fill in your stats and hit calculate — your daily calorie and macro target will show up here.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- AI COACH -->
+<section id="coach">
+  <div class="wrap">
+    <div class="sec-head">
+      <div>
+        <div class="sec-tag">04 — AI Coach</div>
+        <h2>Ask the coach a question</h2>
+      </div>
+      <p>Type a training or nutrition question and get an instant answer, built from common coaching knowledge.</p>
+    </div>
+    <div class="coach-box">
+      <div class="coach-messages" id="coachMessages">
+        <div class="coach-msg bot">Hey! Ask me things like "how much protein do I need" or "best split for beginners".</div>
+      </div>
+      <div class="coach-input-row">
+        <input type="text" id="coachInput" class="coach-input" placeholder="Ask a question…" onkeydown="if(event.key==='Enter') askCoach()">
+        <button class="calc-btn coach-send" onclick="askCoach()">Ask</button>
+      </div>
+      <div class="coach-suggestions" id="coachSuggestions"></div>
+    </div>
+  </div>
+</section>
+
+<!-- MEAL PLANS -->
+<section id="meals">
+  <div class="wrap">
+    <div class="sec-head">
+      <div>
+        <div class="sec-tag">05 — Meal Plans</div>
+        <h2>Meals that match your goal</h2>
+      </div>
+      <p>Pick your goal to see a full day of meal ideas built around it.</p>
+    </div>
+    <div class="meal-tabs" id="mealTabs"></div>
+    <div class="meal-summary" id="mealSummary"></div>
+    <div class="meal-grid" id="mealGrid"></div>
+  </div>
+</section>
+
+<!-- PLANS -->
+<section id="plans" style="border-bottom:none;">
+  <div class="wrap">
+    <div class="sec-head">
+      <div>
+        <div class="sec-tag">06 — Plans</div>
+        <h2>Pick how you want to train</h2>
+      </div>
+      <p>Every plan includes the split builder and calorie calculator.</p>
+    </div>
+    <div class="plans">
+      <div class="plan-card">
+        <div class="plan-name">Starter</div>
+        <div class="plan-price">Free</div>
+        <ul class="plan-feats">
+          <li>Full split builder access</li>
+          <li>Calorie & macro calculator</li>
+          <li>Exercise library</li>
+        </ul>
+        <button class="btn-ghost plan-btn">Start Free</button>
+      </div>
+      <div class="plan-card featured">
+        <div class="plan-name">Athlete</div>
+        <div class="plan-price">RM 25<span>/mo</span></div>
+        <ul class="plan-feats">
+          <li>Everything in Starter</li>
+          <li>Progress tracking & logs</li>
+          <li>Custom split builder</li>
+          <li>Priority support</li>
+        </ul>
+        <button class="btn-primary plan-btn">Go Athlete</button>
+      </div>
+      <div class="plan-card">
+        <div class="plan-name">Coach</div>
+        <div class="plan-price">RM 60<span>/mo</span></div>
+        <ul class="plan-feats">
+          <li>Everything in Athlete</li>
+          <li>Manage multiple clients</li>
+          <li>Export plans as PDF</li>
+        </ul>
+        <button class="btn-ghost plan-btn">Go Coach</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="logo">IRON<span style="color:var(--gold)">FRAME</span></div>
+  <div>Built for the ones who show up on leg day too.</div>
+</footer>
+
+<div class="demo-overlay" id="demoOverlay" onclick="if(event.target===this) closeDemo()">
+  <div class="demo-modal">
+    <button class="demo-close" onclick="closeDemo()">&times;</button>
+    <div class="demo-stage" id="demoStage"></div>
+    <div class="demo-info">
+      <div class="grp" id="demoGroup"></div>
+      <h4 id="demoName"></h4>
+      <p id="demoCue"></p>
+      <div class="demo-tag">Illustrated movement pattern — offline, no video required</div>
+    </div>
+  </div>
+</div>
+
+<script>
+/* ---------- DATA ---------- */
+const SPLITS = {
+  ppl: {
+    label: "Push Pull Legs",
+    meta: "<strong>6-day rotation.</strong> Best for lifters training 5–6x/week who want each muscle group hit twice weekly.",
+    days: [
+      { name:"Push", focus:"Chest, Shoulders, Triceps", exercises:[
+        {n:"Barbell Bench Press", t:"Chest", s:"4×6-8"},
+        {n:"Overhead Press", t:"Shoulders", s:"4×8"},
+        {n:"Incline Dumbbell Press", t:"Chest", s:"3×10"},
+        {n:"Lateral Raise", t:"Shoulders", s:"3×15"},
+        {n:"Tricep Pushdown", t:"Triceps", s:"3×12"},
+      ]},
+      { name:"Pull", focus:"Back, Biceps, Rear Delts", exercises:[
+        {n:"Deadlift", t:"Back", s:"3×5"},
+        {n:"Pull-Up", t:"Back", s:"4×8"},
+        {n:"Barbell Row", t:"Back", s:"4×8"},
+        {n:"Face Pull", t:"Rear Delts", s:"3×15"},
+        {n:"Barbell Curl", t:"Biceps", s:"3×10"},
+      ]},
+      { name:"Legs", focus:"Quads, Hamstrings, Glutes, Calves", exercises:[
+        {n:"Back Squat", t:"Quads", s:"4×6"},
+        {n:"Romanian Deadlift", t:"Hamstrings", s:"3×10"},
+        {n:"Leg Press", t:"Quads", s:"3×12"},
+        {n:"Walking Lunge", t:"Glutes", s:"3×12/leg"},
+        {n:"Standing Calf Raise", t:"Calves", s:"4×15"},
+      ]},
+      { name:"Push", focus:"Chest, Shoulders, Triceps", exercises:[
+        {n:"Overhead Press", t:"Shoulders", s:"4×6"},
+        {n:"Flat Dumbbell Press", t:"Chest", s:"4×10"},
+        {n:"Cable Fly", t:"Chest", s:"3×15"},
+        {n:"Arnold Press", t:"Shoulders", s:"3×10"},
+        {n:"Overhead Tricep Extension", t:"Triceps", s:"3×12"},
+      ]},
+      { name:"Pull", focus:"Back, Biceps, Rear Delts", exercises:[
+        {n:"Lat Pulldown", t:"Back", s:"4×10"},
+        {n:"Seated Cable Row", t:"Back", s:"4×10"},
+        {n:"Single-Arm Row", t:"Back", s:"3×10/side"},
+        {n:"Hammer Curl", t:"Biceps", s:"3×12"},
+        {n:"Rear Delt Fly", t:"Rear Delts", s:"3×15"},
+      ]},
+      { name:"Legs", focus:"Quads, Hamstrings, Glutes, Calves", exercises:[
+        {n:"Front Squat", t:"Quads", s:"4×8"},
+        {n:"Leg Curl", t:"Hamstrings", s:"3×12"},
+        {n:"Hip Thrust", t:"Glutes", s:"3×10"},
+        {n:"Leg Extension", t:"Quads", s:"3×15"},
+        {n:"Seated Calf Raise", t:"Calves", s:"4×15"},
+      ]},
+      { name:"Rest", focus:"Recovery day", rest:true, exercises:[] },
+    ]
+  },
+  ul: {
+    label: "Upper / Lower",
+    meta: "<strong>4-day rotation.</strong> Balanced frequency and recovery — ideal for intermediate lifters with a busy schedule.",
+    days: [
+      { name:"Upper A", focus:"Chest, Back, Shoulders, Arms", exercises:[
+        {n:"Barbell Bench Press", t:"Chest", s:"4×6"},
+        {n:"Barbell Row", t:"Back", s:"4×8"},
+        {n:"Overhead Press", t:"Shoulders", s:"3×8"},
+        {n:"Lat Pulldown", t:"Back", s:"3×10"},
+        {n:"Barbell Curl / Pushdown", t:"Arms", s:"3×12 each"},
+      ]},
+      { name:"Lower A", focus:"Quads, Hamstrings, Glutes, Calves", exercises:[
+        {n:"Back Squat", t:"Quads", s:"4×6"},
+        {n:"Romanian Deadlift", t:"Hamstrings", s:"3×10"},
+        {n:"Leg Press", t:"Quads", s:"3×12"},
+        {n:"Standing Calf Raise", t:"Calves", s:"4×15"},
+      ]},
+      { name:"Rest", focus:"Recovery day", rest:true, exercises:[] },
+      { name:"Upper B", focus:"Chest, Back, Shoulders, Arms", exercises:[
+        {n:"Incline Dumbbell Press", t:"Chest", s:"4×10"},
+        {n:"Pull-Up", t:"Back", s:"4×8"},
+        {n:"Arnold Press", t:"Shoulders", s:"3×10"},
+        {n:"Seated Cable Row", t:"Back", s:"3×10"},
+        {n:"Hammer Curl / Overhead Extension", t:"Arms", s:"3×12 each"},
+      ]},
+      { name:"Lower B", focus:"Quads, Hamstrings, Glutes, Calves", exercises:[
+        {n:"Deadlift", t:"Hamstrings", s:"3×5"},
+        {n:"Front Squat", t:"Quads", s:"3×8"},
+        {n:"Walking Lunge", t:"Glutes", s:"3×12/leg"},
+        {n:"Seated Calf Raise", t:"Calves", s:"4×15"},
+      ]},
+      { name:"Rest", focus:"Recovery day", rest:true, exercises:[] },
+      { name:"Rest", focus:"Recovery day", rest:true, exercises:[] },
+    ]
+  },
+  arnold: {
+    label: "Arnold Split",
+    meta: "<strong>6-day rotation, classic bodybuilding style.</strong> Pairs opposing muscle groups for maximum volume — for experienced lifters only.",
+    days: [
+      { name:"Chest & Back", focus:"Push/pull superset pairing", exercises:[
+        {n:"Barbell Bench Press", t:"Chest", s:"4×8"},
+        {n:"Bent-Over Row", t:"Back", s:"4×8"},
+        {n:"Incline Dumbbell Press", t:"Chest", s:"3×10"},
+        {n:"Lat Pulldown", t:"Back", s:"3×10"},
+        {n:"Cable Fly", t:"Chest", s:"3×15"},
+        {n:"Straight-Arm Pulldown", t:"Back", s:"3×15"},
+      ]},
+      { name:"Shoulders & Arms", focus:"Delts, biceps, triceps", exercises:[
+        {n:"Arnold Press", t:"Shoulders", s:"4×10"},
+        {n:"Lateral Raise", t:"Shoulders", s:"4×15"},
+        {n:"Barbell Curl", t:"Biceps", s:"3×10"},
+        {n:"Skull Crusher", t:"Triceps", s:"3×10"},
+        {n:"Hammer Curl", t:"Biceps", s:"3×12"},
+        {n:"Tricep Pushdown", t:"Triceps", s:"3×15"},
+      ]},
+      { name:"Legs", focus:"Quads, Hamstrings, Glutes, Calves", exercises:[
+        {n:"Back Squat", t:"Quads", s:"4×8"},
+        {n:"Romanian Deadlift", t:"Hamstrings", s:"4×10"},
+        {n:"Leg Press", t:"Quads", s:"3×12"},
+        {n:"Leg Curl", t:"Hamstrings", s:"3×12"},
+        {n:"Standing Calf Raise", t:"Calves", s:"4×15"},
+      ]},
+      { name:"Chest & Back", focus:"Push/pull superset pairing", exercises:[
+        {n:"Incline Barbell Press", t:"Chest", s:"4×8"},
+        {n:"Pull-Up", t:"Back", s:"4×8"},
+        {n:"Dumbbell Fly", t:"Chest", s:"3×12"},
+        {n:"Seated Cable Row", t:"Back", s:"3×10"},
+        {n:"Dips", t:"Chest", s:"3×12"},
+        {n:"Face Pull", t:"Back", s:"3×15"},
+      ]},
+      { name:"Shoulders & Arms", focus:"Delts, biceps, triceps", exercises:[
+        {n:"Overhead Press", t:"Shoulders", s:"4×8"},
+        {n:"Rear Delt Fly", t:"Shoulders", s:"3×15"},
+        {n:"Preacher Curl", t:"Biceps", s:"3×10"},
+        {n:"Overhead Tricep Extension", t:"Triceps", s:"3×12"},
+        {n:"Cable Curl", t:"Biceps", s:"3×15"},
+        {n:"Close-Grip Bench Press", t:"Triceps", s:"3×10"},
+      ]},
+      { name:"Legs", focus:"Quads, Hamstrings, Glutes, Calves", exercises:[
+        {n:"Front Squat", t:"Quads", s:"4×8"},
+        {n:"Hip Thrust", t:"Glutes", s:"3×10"},
+        {n:"Walking Lunge", t:"Glutes", s:"3×12/leg"},
+        {n:"Leg Extension", t:"Quads", s:"3×15"},
+        {n:"Seated Calf Raise", t:"Calves", s:"4×15"},
+      ]},
+      { name:"Rest", focus:"Recovery day", rest:true, exercises:[] },
+    ]
+  }
+};
+
+const LIBRARY = [
+  {n:"Barbell Bench Press", g:"Chest", d:"Flat barbell press for overall chest mass and pressing strength."},
+  {n:"Incline Dumbbell Press", g:"Chest", d:"Targets upper chest with a greater range of motion than barbell."},
+  {n:"Cable Fly", g:"Chest", d:"Isolation movement for chest stretch and contraction."},
+  {n:"Dips", g:"Chest", d:"Bodyweight press hitting lower chest and triceps."},
+  {n:"Deadlift", g:"Back", d:"Full posterior chain compound lift — hamstrings, glutes, back."},
+  {n:"Pull-Up", g:"Back", d:"Bodyweight vertical pull for lat width."},
+  {n:"Barbell Row", g:"Back", d:"Horizontal pull building back thickness.",},
+  {n:"Lat Pulldown", g:"Back", d:"Machine alternative to pull-ups for lat development."},
+  {n:"Seated Cable Row", g:"Back", d:"Horizontal pull emphasizing mid-back."},
+  {n:"Overhead Press", g:"Shoulders", d:"Standing barbell press for shoulder mass and stability."},
+  {n:"Arnold Press", g:"Shoulders", d:"Rotational dumbbell press hitting all three deltoid heads."},
+  {n:"Lateral Raise", g:"Shoulders", d:"Isolation for side delts and shoulder width."},
+  {n:"Rear Delt Fly", g:"Shoulders", d:"Targets rear delts for shoulder balance and posture."},
+  {n:"Face Pull", g:"Shoulders", d:"Cable pull for rear delts and rotator cuff health."},
+  {n:"Barbell Curl", g:"Arms", d:"Classic bicep mass builder."},
+  {n:"Hammer Curl", g:"Arms", d:"Neutral-grip curl targeting brachialis and forearms."},
+  {n:"Tricep Pushdown", g:"Arms", d:"Cable isolation for triceps."},
+  {n:"Skull Crusher", g:"Arms", d:"Lying extension for triceps mass."},
+  {n:"Back Squat", g:"Legs", d:"Primary compound lift for quads, glutes, and overall leg strength."},
+  {n:"Front Squat", g:"Legs", d:"Quad-focused squat variation with an upright torso."},
+  {n:"Romanian Deadlift", g:"Legs", d:"Hip-hinge movement targeting hamstrings and glutes."},
+  {n:"Leg Press", g:"Legs", d:"Machine compound movement for quad and glute volume."},
+  {n:"Walking Lunge", g:"Legs", d:"Unilateral movement for quads, glutes, and balance."},
+  {n:"Hip Thrust", g:"Legs", d:"Glute-focused hip extension movement."},
+  {n:"Standing Calf Raise", g:"Legs", d:"Builds calf size and ankle strength."},
+];
+
+/* ---------- SPLIT BUILDER LOGIC ---------- */
+let activeSplit = "ppl";
+let openDayIndex = null;
+
+function renderTabs(){
+  const el = document.getElementById("splitTabs");
+  el.innerHTML = Object.keys(SPLITS).map(key => {
+    const active = key === activeSplit ? "active" : "";
+    return `<div class="split-tab ${active}" onclick="selectSplit('${key}')">${SPLITS[key].label}</div>`;
+  }).join("");
+}
+
+function selectSplit(key){
+  activeSplit = key;
+  openDayIndex = null;
+  renderTabs();
+  renderDays();
+  document.getElementById("splitMeta").innerHTML = SPLITS[key].meta;
+  document.getElementById("dayDetail").classList.remove("open");
+}
+
+function renderDays(){
+  const split = SPLITS[activeSplit];
+  const el = document.getElementById("dayGrid");
+  el.innerHTML = split.days.map((day, i) => {
+    return `<div class="day-card ${day.rest ? 'rest':''}" onclick="${day.rest ? '' : `openDay(${i})`}">
+      <div class="day-num">DAY ${String(i+1).padStart(2,'0')}</div>
+      <div class="day-name">${day.name}</div>
+      <div class="day-focus">${day.focus}</div>
+      ${day.rest ? '' : '<div class="day-view">View Session →</div>'}
+    </div>`;
+  }).join("");
+}
+
+function videoLink(name){
+  const q = encodeURIComponent(name + " exercise form tutorial");
+  return `https://www.youtube.com/results?search_query=${q}`;
+}
+
+/* ---------- OFFLINE EXERCISE DEMOS (kept for reference, unused) ---------- */
+// Maps each exercise name to a movement pattern + a short form cue.
+const DEMO_MAP = {
+  "Barbell Bench Press": {pattern:"press", cue:"Lower the bar to mid-chest with elbows at ~45°, then press up until arms are fully extended."},
+  "Incline Dumbbell Press": {pattern:"press", cue:"Press dumbbells up and slightly inward on an inclined bench, focusing on upper chest."},
+  "Cable Fly": {pattern:"raise", cue:"With a slight elbow bend, sweep both handles together in front of your chest."},
+  "Dips": {pattern:"press", cue:"Lower your body until elbows hit ~90°, then press back up keeping torso slightly forward."},
+  "Incline Barbell Press": {pattern:"press", cue:"Same as bench press but on an incline bench to bias the upper chest."},
+  "Flat Dumbbell Press": {pattern:"press", cue:"Press dumbbells straight up from chest level, elbows tracking under wrists."},
+  "Close-Grip Bench Press": {pattern:"press", cue:"Hands shoulder-width apart, lower to lower chest, press up to work triceps."},
+  "Deadlift": {pattern:"hinge", cue:"Hinge at the hips keeping the bar close to your shins, drive through the floor to stand tall."},
+  "Pull-Up": {pattern:"pull", cue:"Pull your chin over the bar by driving elbows down and back, then lower with control."},
+  "Barbell Row": {pattern:"pull", cue:"Hinge forward, pull the bar to your lower ribs, squeeze shoulder blades together."},
+  "Bent-Over Row": {pattern:"pull", cue:"Same as barbell row — hinge forward and pull the bar into your torso."},
+  "Lat Pulldown": {pattern:"pull", cue:"Pull the bar down to your upper chest, driving elbows down and back."},
+  "Seated Cable Row": {pattern:"pull", cue:"Pull the handle to your torso while keeping your back straight, squeeze at the end."},
+  "Single-Arm Row": {pattern:"pull", cue:"Support yourself on a bench, row the dumbbell to your hip, elbow close to body."},
+  "Straight-Arm Pulldown": {pattern:"pull", cue:"Keeping arms straight, pull the bar down in an arc to your thighs."},
+  "Overhead Press": {pattern:"press", cue:"Press the bar straight overhead from shoulder height, keeping core tight."},
+  "Arnold Press": {pattern:"press", cue:"Start with palms facing you, rotate as you press overhead so palms face forward at the top."},
+  "Lateral Raise": {pattern:"raise", cue:"Raise dumbbells out to the sides until arms are level with shoulders."},
+  "Rear Delt Fly": {pattern:"raise", cue:"Hinge forward slightly, raise dumbbells out to the sides squeezing rear delts."},
+  "Face Pull": {pattern:"pull", cue:"Pull the rope towards your face, elbows high, squeezing shoulder blades together."},
+  "Barbell Curl": {pattern:"curl", cue:"Curl the bar up by bending only at the elbow, keep upper arms still."},
+  "Hammer Curl": {pattern:"curl", cue:"Curl dumbbells up with palms facing each other the whole movement."},
+  "Preacher Curl": {pattern:"curl", cue:"With arm braced on a preacher bench, curl the weight up through a full range."},
+  "Cable Curl": {pattern:"curl", cue:"Using a cable, curl the handle up keeping elbows pinned at your sides."},
+  "Tricep Pushdown": {pattern:"curl", cue:"Push the cable attachment down by extending at the elbow, keep elbows tucked."},
+  "Skull Crusher": {pattern:"curl", cue:"Lying down, lower the bar towards your forehead by bending only the elbows, then extend."},
+  "Overhead Tricep Extension": {pattern:"curl", cue:"With weight overhead, lower it behind your head by bending the elbows, then extend up."},
+  "Back Squat": {pattern:"squat", cue:"Sit hips back and down until thighs are parallel to the floor, drive up through your heels."},
+  "Front Squat": {pattern:"squat", cue:"Same squat pattern with the bar racked on the front of your shoulders, torso more upright."},
+  "Romanian Deadlift": {pattern:"hinge", cue:"Push hips back with a slight knee bend, lower the bar along your legs, feel a hamstring stretch."},
+  "Leg Press": {pattern:"squat", cue:"Lower the platform until knees reach ~90°, then press back out without locking knees."},
+  "Walking Lunge": {pattern:"squat", cue:"Step forward and lower until both knees are near 90°, then drive up into the next step."},
+  "Hip Thrust": {pattern:"hinge", cue:"With upper back on a bench, drive hips up by squeezing glutes until hips are fully extended."},
+  "Leg Curl": {pattern:"curl", cue:"Curl the pad towards your glutes by bending only at the knee."},
+  "Leg Extension": {pattern:"curl", cue:"Extend your knees to lift the pad up, squeezing the quads at the top."},
+  "Standing Calf Raise": {pattern:"calf", cue:"Rise up onto your toes as high as possible, then lower slowly for a full stretch."},
+  "Seated Calf Raise": {pattern:"calf", cue:"Seated with weight on your knees, rise onto your toes and lower with control."},
+};
+
+const PATTERN_LABEL = {
+  press:"Pressing Movement", pull:"Pulling Movement", squat:"Squat Pattern",
+  hinge:"Hip Hinge Pattern", curl:"Isolation / Curl Pattern", raise:"Raise / Isolation Pattern", calf:"Calf Raise Pattern"
+};
+
+function figureSVG(pattern){
+  const animClass = "anim-" + pattern;
+  return `
+  <svg class="fig" viewBox="0 0 150 190" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <linearGradient id="bodyGrad" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0%" stop-color="#F7D24A"/>
+        <stop offset="55%" stop-color="#F2B807"/>
+        <stop offset="100%" stop-color="#B5860A"/>
+      </linearGradient>
+    </defs>
+    <g class="${animClass}">
+      <g class="rig-full">
+        <!-- legs -->
+        <g class="rig-legs">
+          <path class="body-part" d="M64,120 C60,140 58,158 60,175 L68,175 C69,158 70,140 71,122 Z"/>
+          <path class="body-part" d="M86,120 C90,140 92,158 90,175 L82,175 C81,158 80,140 79,122 Z"/>
+          <ellipse class="body-part" cx="63" cy="178" rx="8" ry="4"/>
+          <ellipse class="body-part" cx="87" cy="178" rx="8" ry="4"/>
+        </g>
+        <!-- torso + head group, hinges from hips -->
+        <g class="rig-torso">
+          <path class="body-part" d="M56,60 C54,80 55,100 62,122 L88,122 C95,100 96,80 94,60 C88,50 62,50 56,60 Z"/>
+          <circle class="head" cx="75" cy="30" r="15"/>
+          <rect class="body-part" x="69" y="43" width="12" height="10" rx="3"/>
+          <!-- arms -->
+          <g class="rig-arms">
+            <g>
+              <path class="body-part" d="M58,64 C46,68 38,78 36,92 L44,96 C48,84 54,76 62,70 Z"/>
+              <g class="rig-forearms">
+                <path class="body-part" d="M40,94 C34,102 32,112 34,122 L42,122 C42,113 44,104 48,97 Z"/>
+                <circle class="body-part" cx="36" cy="124" r="5"/>
+              </g>
+            </g>
+            <g>
+              <path class="body-part" d="M92,64 C104,68 112,78 114,92 L106,96 C102,84 96,76 88,70 Z"/>
+              <path class="body-part" d="M110,94 C116,102 118,112 116,122 L108,122 C108,113 106,104 102,97 Z"/>
+              <circle class="body-part" cx="114" cy="124" r="5"/>
+            </g>
+          </g>
+        </g>
+      </g>
+    </g>
+  </svg>`;
+}
+
+function openDemo(name, group){
+  const entry = DEMO_MAP[name] || {pattern:"press", cue:"Move through a full, controlled range of motion, keeping tension on the target muscle throughout."};
+  document.getElementById("demoStage").innerHTML = figureSVG(entry.pattern);
+  document.getElementById("demoGroup").textContent = (group || "") + " · " + PATTERN_LABEL[entry.pattern];
+  document.getElementById("demoName").textContent = name;
+  document.getElementById("demoCue").textContent = entry.cue;
+  document.getElementById("demoOverlay").classList.add("open");
+}
+function closeDemo(){
+  document.getElementById("demoOverlay").classList.remove("open");
+}
+
+function openDay(i){
+  openDayIndex = i;
+  const day = SPLITS[activeSplit].days[i];
+  document.getElementById("detailTitle").textContent = `Day ${i+1} — ${day.name}`;
+  const rows = [`<div class="ex-row header"><div>Exercise</div><div>Target</div><div>Sets × Reps</div><div>Form</div></div>`];
+  day.exercises.forEach(ex => {
+    rows.push(`<div class="ex-row"><div class="ex-name">${ex.n}</div><div class="ex-target">${ex.t}</div><div class="ex-sets">${ex.s}</div><a class="watch-link" href="${videoLink(ex.n)}" target="_blank" rel="noopener">▶ Watch</a></div>`);
+  });
+  document.getElementById("detailList").innerHTML = rows.join("");
+  document.getElementById("dayDetail").classList.add("open");
+  document.getElementById("dayDetail").scrollIntoView({behavior:"smooth", block:"nearest"});
+}
+
+function closeDay(){
+  document.getElementById("dayDetail").classList.remove("open");
+  openDayIndex = null;
+}
+
+/* ---------- LIBRARY LOGIC ---------- */
+let activeFilter = "All";
+function renderFilters(){
+  const groups = ["All", ...new Set(LIBRARY.map(e => e.g))];
+  document.getElementById("libFilters").innerHTML = groups.map(g => {
+    return `<div class="filter-chip ${g===activeFilter?'active':''}" onclick="setFilter('${g}')">${g}</div>`;
+  }).join("");
+}
+function setFilter(g){ activeFilter = g; renderFilters(); renderLibrary(); }
+
+function renderLibrary(){
+  const q = document.getElementById("libSearch").value.toLowerCase();
+  const filtered = LIBRARY.filter(e => {
+    const matchesFilter = activeFilter === "All" || e.g === activeFilter;
+    const matchesSearch = e.n.toLowerCase().includes(q) || e.g.toLowerCase().includes(q);
+    return matchesFilter && matchesSearch;
+  });
+  const el = document.getElementById("libGrid");
+  if(filtered.length === 0){
+    el.innerHTML = `<div class="no-results">No exercises match your search.</div>`;
+    return;
+  }
+  el.innerHTML = filtered.map(e => `
+    <div class="lib-card">
+      <div class="grp">${e.g}</div>
+      <h4>${e.n}</h4>
+      <p>${e.d}</p>
+      <a class="watch-link" href="${videoLink(e.n)}" target="_blank" rel="noopener">▶ Watch Form</a>
+    </div>
+  `).join("");
+}
+
+/* ---------- CALCULATOR LOGIC ---------- */
+let selectedGoal = "lose";
+const GOAL_WHY = {
+  lose: "<strong>Why a deficit?</strong> Your body needs to burn more energy than it takes in to use stored fat for fuel. A moderate ~500 kcal/day deficit is slow enough to preserve muscle while still losing roughly 0.5 kg per week — steady and sustainable rather than a crash diet.",
+  maintain: "<strong>Why maintenance?</strong> Eating at maintenance keeps your weight stable while you focus on performance, recomposition, or simply staying consistent. It's the baseline your body needs just to function and support your current activity level.",
+  gain: "<strong>Why a surplus?</strong> Building muscle requires extra energy and protein beyond what you burn day to day. A modest ~350 kcal/day surplus is enough to fuel growth without excessive fat gain — going too far above this just adds fat, not more muscle."
+};
+document.getElementById("goalWhy").innerHTML = GOAL_WHY[selectedGoal];
+document.getElementById("goalToggle").addEventListener("click", (e) => {
+  const btn = e.target.closest(".goal-btn");
+  if(!btn) return;
+  document.querySelectorAll(".goal-btn").forEach(b => b.classList.remove("active"));
+  btn.classList.add("active");
+  selectedGoal = btn.dataset.goal;
+  document.getElementById("goalWhy").innerHTML = GOAL_WHY[selectedGoal];
+});
+
+function calculate(){
+  const sex = document.getElementById("sex").value;
+  const age = parseFloat(document.getElementById("age").value);
+  const weight = parseFloat(document.getElementById("weight").value);
+  const height = parseFloat(document.getElementById("height").value);
+  const activity = parseFloat(document.getElementById("activity").value);
+
+  const resultEl = document.getElementById("calcResult");
+
+  if(!age || !weight || !height){
+    resultEl.innerHTML = `<div class="result-empty">Please fill in age, weight, and height to calculate.</div>`;
+    return;
+  }
+
+  // Mifflin-St Jeor BMR
+  let bmr;
+  if(sex === "male"){
+    bmr = 10*weight + 6.25*height - 5*age + 5;
+  } else {
+    bmr = 10*weight + 6.25*height - 5*age - 161;
+  }
+  const maintenance = bmr * activity;
+
+  let target, note;
+  if(selectedGoal === "lose"){
+    target = maintenance - 500;
+    note = "A ~500 kcal daily deficit targets roughly 0.5 kg of fat loss per week.";
+  } else if(selectedGoal === "gain"){
+    target = maintenance + 350;
+    note = "A ~350 kcal daily surplus supports steady muscle gain while limiting fat gain.";
+  } else {
+    target = maintenance;
+    note = "This is your estimated maintenance calorie level.";
+  }
+  target = Math.round(target);
+
+  // Macros: protein 2g/kg, fat 25% of calories, rest carbs
+  const proteinG = Math.round(weight * 2);
+  const proteinKcal = proteinG * 4;
+  const fatKcal = target * 0.25;
+  const fatG = Math.round(fatKcal / 9);
+  const carbKcal = target - proteinKcal - fatKcal;
+  const carbG = Math.round(Math.max(carbKcal,0) / 4);
+
+  resultEl.innerHTML = `
+    <div class="result-big">
+      <div class="kcal">${target.toLocaleString()}</div>
+      <div class="kcal-lbl">Calories / Day</div>
+    </div>
+    <div class="macro-grid">
+      <div class="macro-cell"><div class="g">${proteinG}g</div><div class="l">Protein</div></div>
+      <div class="macro-cell"><div class="g">${carbG}g</div><div class="l">Carbs</div></div>
+      <div class="macro-cell"><div class="g">${fatG}g</div><div class="l">Fat</div></div>
+    </div>
+    <div class="result-note">${note}<br>Maintenance estimate: ${Math.round(maintenance).toLocaleString()} kcal/day.</div>
+  `;
+}
+
+/* ---------- AI COACH (offline keyword-matched FAQ engine) ---------- */
+const COACH_KB = [
+  { keys:["protein","how much protein"], a:"Aim for roughly 1.6–2.2g of protein per kg of bodyweight per day if you're training regularly. It supports muscle repair and keeps you fuller for longer, whether you're cutting or bulking." },
+  { keys:["best split","beginner split","which split"], a:"If you're new to training, Upper/Lower (4 days a week) is usually easiest to recover from and stick to. PPL and Arnold Split work great once you have more training experience and can handle higher volume." },
+  { keys:["rest between sets","how long rest","rest time"], a:"For strength work (heavy compound lifts like squat/bench/deadlift), rest 2–3 minutes. For hypertrophy/isolation work (curls, lateral raises), 60–90 seconds is usually enough." },
+  { keys:["cardio","fat loss cardio","should i do cardio"], a:"Cardio helps burn extra calories and supports heart health, but weight loss mainly comes down to your calorie deficit. 2–3 sessions of 20–30 minutes a week is a solid addition alongside lifting." },
+  { keys:["supplement","creatine","should i take"], a:"Diet and training come first. If you want a supplement, creatine monohydrate (3-5g/day) has the strongest evidence for strength and muscle gains. A whey protein shake is also a convenient way to hit your protein target." },
+  { keys:["sleep","recovery","how much sleep"], a:"Aim for 7–9 hours of sleep. Poor sleep hurts recovery, strength, and appetite regulation — it's just as important as your training program." },
+  { keys:["plateau","not losing weight","stuck weight","not gaining"], a:"If progress has stalled for 2+ weeks, recheck your numbers — bodyweight changes as you lose/gain, so your calorie target needs to be recalculated periodically using the calculator above." },
+  { keys:["how often train","how many days","frequency"], a:"3–4 days a week is enough to make solid progress if each session is focused. More isn't always better — recovery matters as much as the training itself." },
+  { keys:["warm up","warmup","before lifting"], a:"Do 5–10 minutes of light cardio, then 1–2 lighter warm-up sets of your first exercise before working sets. This preps your joints and nervous system for heavier loads." },
+  { keys:["progressive overload","get stronger","increase weight"], a:"Progressive overload means gradually increasing weight, reps, or sets over time. Even adding 1-2.5kg every week or two, or one extra rep per set, keeps your body adapting and growing stronger." },
+  { keys:["water","hydration","how much water"], a:"A general guide is 30-40ml of water per kg of bodyweight per day, more if you're training hard or it's hot. Staying hydrated supports performance and recovery." },
+  { keys:["muscle soreness","sore","doms"], a:"Muscle soreness (DOMS) after a new or hard workout is normal and usually fades in 24-72 hours. Light movement, hydration, and protein help. Sharp joint pain is different — stop and rest if you feel that." },
+];
+
+function matchCoach(question){
+  const q = question.toLowerCase();
+  for(const entry of COACH_KB){
+    if(entry.keys.some(k => q.includes(k))){
+      return entry.a;
+    }
+  }
+  return "I don't have a specific answer for that one yet — try asking about protein, rest times, cardio, supplements, sleep, plateaus, training frequency, warm-ups, progressive overload, hydration, or muscle soreness.";
+}
+
+function addCoachMsg(text, who){
+  const el = document.getElementById("coachMessages");
+  const div = document.createElement("div");
+  div.className = "coach-msg " + who;
+  div.textContent = text;
+  el.appendChild(div);
+  el.scrollTop = el.scrollHeight;
+}
+
+function askCoach(presetText){
+  const input = document.getElementById("coachInput");
+  const text = (presetText !== undefined ? presetText : input.value).trim();
+  if(!text) return;
+  addCoachMsg(text, "user");
+  input.value = "";
+  setTimeout(() => {
+    addCoachMsg(matchCoach(text), "bot");
+  }, 300);
+}
+
+function renderCoachSuggestions(){
+  const suggestions = ["How much protein do I need?", "Best split for beginners?", "How long should I rest between sets?", "How do I break a plateau?"];
+  document.getElementById("coachSuggestions").innerHTML = suggestions.map(s =>
+    `<div class="sugg-chip" onclick="askCoach('${s.replace(/'/g,"\\'")}')">${s}</div>`
+  ).join("");
+}
+renderCoachSuggestions();
+const MEALS = {
+  lose: {
+    label:"Lose Weight",
+    summary:"<strong>High protein, moderate calorie deficit.</strong> These meals prioritize protein and fiber to keep you full while eating less overall.",
+    items:[
+      {slot:"Breakfast", name:"Egg White Oat Bowl", desc:"Oats cooked in water, 4 egg whites scrambled in, topped with berries.", kcal:"~380 kcal"},
+      {slot:"Lunch", name:"Grilled Chicken & Veg Bowl", desc:"150g grilled chicken breast, mixed greens, cucumber, cherry tomato, lemon dressing.", kcal:"~420 kcal"},
+      {slot:"Snack", name:"Greek Yogurt & Almonds", desc:"1 cup plain Greek yogurt with a small handful of almonds.", kcal:"~220 kcal"},
+      {slot:"Dinner", name:"Baked Fish & Steamed Vegetables", desc:"150g white fish (e.g. tilapia), steamed broccoli and carrots, small portion brown rice.", kcal:"~450 kcal"},
+      {slot:"Snack", name:"Protein Shake", desc:"1 scoop whey protein with water or skim milk.", kcal:"~130 kcal"},
+    ]
+  },
+  maintain: {
+    label:"Maintain",
+    summary:"<strong>Balanced macros at maintenance.</strong> A steady mix of protein, carbs, and fats to support your current weight and training.",
+    items:[
+      {slot:"Breakfast", name:"Whole Egg Omelette & Toast", desc:"3 whole eggs with spinach and cheese, 2 slices whole grain toast.", kcal:"~480 kcal"},
+      {slot:"Lunch", name:"Chicken & Rice Bowl", desc:"150g chicken thigh, 1 cup steamed rice, mixed vegetables, light soy-based sauce.", kcal:"~560 kcal"},
+      {slot:"Snack", name:"Peanut Butter Banana Toast", desc:"1 slice whole grain toast with peanut butter and banana slices.", kcal:"~300 kcal"},
+      {slot:"Dinner", name:"Beef Stir-Fry & Noodles", desc:"150g lean beef strips, mixed peppers and onions, egg noodles.", kcal:"~600 kcal"},
+      {slot:"Snack", name:"Mixed Nuts & Fruit", desc:"Small handful of mixed nuts with an apple or orange.", kcal:"~250 kcal"},
+    ]
+  },
+  gain: {
+    label:"Gain Weight",
+    summary:"<strong>Calorie-dense, high protein.</strong> Larger portions and calorie-dense additions like nuts, oils, and dairy to support muscle growth.",
+    items:[
+      {slot:"Breakfast", name:"Full Oat & Peanut Butter Bowl", desc:"Large bowl of oats with whole milk, peanut butter, banana, and honey.", kcal:"~650 kcal"},
+      {slot:"Lunch", name:"Double Chicken Rice Plate", desc:"250g chicken breast, 1.5 cups rice, avocado, olive oil dressing.", kcal:"~780 kcal"},
+      {slot:"Snack", name:"Mass Gainer Shake", desc:"Protein powder blended with whole milk, oats, and peanut butter.", kcal:"~500 kcal"},
+      {slot:"Dinner", name:"Salmon, Sweet Potato & Rice", desc:"200g salmon fillet, large sweet potato, side of rice, steamed greens with butter.", kcal:"~750 kcal"},
+      {slot:"Snack", name:"Trail Mix & Whole Milk", desc:"Nuts, dried fruit, and dark chocolate with a glass of whole milk.", kcal:"~400 kcal"},
+    ]
+  }
+};
+
+let activeMealGoal = "lose";
+function renderMealTabs(){
+  const el = document.getElementById("mealTabs");
+  el.innerHTML = Object.keys(MEALS).map(key => {
+    const active = key === activeMealGoal ? "active" : "";
+    return `<div class="meal-tab ${active}" onclick="selectMealGoal('${key}')">${MEALS[key].label}</div>`;
+  }).join("");
+}
+function selectMealGoal(key){
+  activeMealGoal = key;
+  renderMealTabs();
+  renderMeals();
+}
+function renderMeals(){
+  const plan = MEALS[activeMealGoal];
+  document.getElementById("mealSummary").innerHTML = plan.summary;
+  document.getElementById("mealGrid").innerHTML = plan.items.map(m => `
+    <div class="meal-card">
+      <div class="meal-slot">${m.slot}</div>
+      <div class="meal-name">${m.name}</div>
+      <div class="meal-desc">${m.desc}</div>
+      <div class="meal-kcal">${m.kcal}</div>
+    </div>
+  `).join("");
+}
+
+/* ---------- INIT ---------- */
+renderTabs();
+renderDays();
+document.getElementById("splitMeta").innerHTML = SPLITS[activeSplit].meta;
+renderFilters();
+renderLibrary();
+renderMealTabs();
+renderMeals();
+</script>
+</body>
+</html>
